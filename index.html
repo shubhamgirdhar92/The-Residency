@@ -1,0 +1,119 @@
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
+const Presentation = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const slides = [
+    {
+      title: "The Challenge",
+      content: "India contributes only 4% to global AI research despite our talent pool and potential",
+      highlight: "How do we change this?"
+    },
+    {
+      title: "1. Make Research Accessible",
+      content: "Create fun, bite-sized AI explainers in multiple Indian languages",
+      detail: "Connect breakthroughs to real Indian problems - agriculture, healthcare, education"
+    },
+    {
+      title: "2. Build Community Networks",
+      content: "Connect researchers across institutions from IITs to tier-2 cities",
+      detail: "Launch challenges around Indian-specific AI problems with mentorship & recognition"
+    },
+    {
+      title: "3. Lead with 'Frugal AI'",
+      content: "Focus on research that works with limited compute and multilingual challenges",
+      detail: "Position India as a global leader in efficient, inclusive AI - not just catching up"
+    },
+    {
+      title: "4. Create Content Multipliers",
+      content: "Partner with universities to integrate content into coursework",
+      detail: "Use social platforms strategically: Short videos for awareness, deep dives for learning"
+    },
+    {
+      title: "5. Fellowship Program",
+      content: "Support students who explain AI research creatively",
+      detail: "Turn audience into collaborators - scale impact through community-driven content"
+    }
+  ];
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const goToSlide = (index) => {
+    setCurrentSlide(index);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 flex items-center justify-center p-8">
+      <div className="w-full max-w-4xl">
+        <div className="bg-white rounded-2xl shadow-2xl p-12 min-h-[500px] flex flex-col justify-between">
+          <div className="flex-1 flex flex-col justify-center">
+            <h1 className="text-4xl font-bold text-gray-800 mb-6">
+              {slides[currentSlide].title}
+            </h1>
+            <p className="text-2xl text-gray-700 mb-4 leading-relaxed">
+              {slides[currentSlide].content}
+            </p>
+            {slides[currentSlide].detail && (
+              <p className="text-lg text-gray-600 italic">
+                {slides[currentSlide].detail}
+              </p>
+            )}
+            {slides[currentSlide].highlight && (
+              <p className="text-xl text-purple-600 font-semibold mt-6">
+                {slides[currentSlide].highlight}
+              </p>
+            )}
+          </div>
+
+          <div className="mt-8">
+            <div className="flex justify-center gap-2 mb-6">
+              {slides.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => goToSlide(index)}
+                  className={`h-2 rounded-full transition-all ${
+                    currentSlide === index
+                      ? 'w-8 bg-purple-600'
+                      : 'w-2 bg-gray-300 hover:bg-gray-400'
+                  }`}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
+            </div>
+
+            <div className="flex justify-between items-center">
+              <button
+                onClick={prevSlide}
+                className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+              >
+                <ChevronLeft size={20} />
+                Previous
+              </button>
+              
+              <span className="text-gray-600 font-medium">
+                {currentSlide + 1} / {slides.length}
+              </span>
+
+              <button
+                onClick={nextSlide}
+                className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+              >
+                Next
+                <ChevronRight size={20} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Presentation;
